@@ -8,8 +8,8 @@ from pathlib import Path
 from typing import Sequence
 
 
-DEFAULT_REPO_ID = "rocochallenge2025/rocochallenge2025"
-DEFAULT_OUTPUT_DIR = "data/rocochallenge2025"
+DEFAULT_REPO_ID = "rocochallenge1/roco-gearbox-taskboard"
+DEFAULT_OUTPUT_DIR = "data/roco-gearbox-taskboard"
 DATASET_URL = f"https://huggingface.co/datasets/{DEFAULT_REPO_ID}"
 
 

@@ -91,61 +91,36 @@ roco-generate-dataset
 ## Dataset Download
 
 The paper reports the following demonstration counts. Select a count to open
-the corresponding Hugging Face dataset or directory; a dash means no subset
-is listed in the paper.
+its directory in the [public dataset](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/); a dash means no subset is listed.
 
 | Robot | Gearbox simulation: assembly | Physical gearbox: T1 | Physical gearbox: T3 | Board simulation: assembly | Physical board: assembly |
 | --- | --- | --- | --- | --- | --- |
-| Galaxea R1 | [191](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/gearbox_assembly_demos_updated) | [216](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/gearbox_assembly_real_demos) | [220](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/gearbox_assembly_real_demos_task3) | — | — |
-| Galaxea R1 Lite | [110](https://huggingface.co/datasets/sgeaichallenge/roco-gearbox-assembly-r1lite-r1pro/tree/main/lite) | [199](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/real_assembly_r1lite/h5/task1) | [199](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/real_assembly_r1lite/h5/task3) | [58](https://huggingface.co/datasets/sgeaichallenge/roco2-taskboard-assembly/tree/main/Lite/full_success) | [51](https://huggingface.co/datasets/sgeaichallenge/r1pro-gearbox-r1lite-taskboard/tree/main/datasets/r1lite/taskboard/scene_subset_h264_v1) |
-| Galaxea R1 Pro | [103](https://huggingface.co/datasets/sgeaichallenge/roco-gearbox-assembly-r1lite-r1pro/tree/main/pro) | [120](https://huggingface.co/datasets/sgeaichallenge/r1pro-gearbox-r1lite-taskboard/tree/main/datasets/r1pro/gearbox_task1/lerobot) | [120](https://huggingface.co/datasets/sgeaichallenge/r1pro-gearbox-r1lite-taskboard/tree/main/datasets/r1pro/gearbox_task3/lerobot) | [50](https://huggingface.co/datasets/sgeaichallenge/roco2-taskboard-assembly/tree/main/Pro/full_success) | — |
-| PiPER | [100](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/simulation_data/gearbox_task1) | [104](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/gearbox_task1) | [105](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/gearbox_task3) | [100](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/simulation_data/industrial_board) | [102](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard) |
+| Galaxea R1 | [191](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1/gearbox_task1/sim/hdf5) | [216](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1/gearbox_task1/real/h5) | [220](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1/gearbox_task3/real/h5) | — | — |
+| Galaxea R1 Lite | [110](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/gearbox_task1/sim/hdf5) | [199](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/gearbox_task1/real/h5) | [199](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/gearbox_task3/real/h5) | [58](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/taskboard/sim/lerobot_v3/full_success) | [51](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/taskboard/real/lerobot_v3) |
+| Galaxea R1 Pro | [103](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/gearbox_task1/sim/hdf5) | [120](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/gearbox_task1/real/lerobot_v3) | [120](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/gearbox_task3/real/lerobot_v3) | [50](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/taskboard/sim/lerobot_v3/full_success) | — |
+| PiPER | [100](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/gearbox_task1/sim/lerobot_v3) | [104](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/gearbox_task1/real/lerobot_v2.1) | [105](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/gearbox_task3/real/lerobot_v2.1) | [100](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/taskboard/sim/lerobot_v3) | [102](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/taskboard/real/lerobot_v2.1) |
 
-See the [release inventory](docs/release_inventory.md) for formats, metadata,
-and separately stored partial-success subsets.
+See the [release inventory](docs/release_inventory.md) for the paper's paths,
+formats and separately stored partial-success subsets.
 
-The data are hosted on Hugging Face and are not bundled with this repository.
-The downloader's default is the legacy RoCo gearbox dataset:
-
-```text
-https://huggingface.co/datasets/rocochallenge2025/rocochallenge2025
-```
-
-The legacy dataset is large, so download it to external storage when needed.
-Other subsets are hosted in the repositories linked above. To download one,
-specify its repository and directory, for example:
+The dataset is hosted on Hugging Face and is not bundled with the devkit. The
+full snapshot is approximately 3.15 TB. To download a single subset:
 
 ```bash
-roco-download-dataset --repo-id sgeaichallenge/roco2-taskboard-assembly \
-  --output-dir data/taskboard --include 'Lite/full_success/**'
+roco-download-dataset --output-dir data/roco-gearbox-taskboard \
+  --include 'R1/gearbox_task1/sim/hdf5/**'
 ```
 
-Legacy dataset parts:
-
-- `real_assembly_r1lite`: real-robot data collected with R1 Lite.
-- `gearbox_assembly_real_demos`: Task 1 real-robot demonstrations collected with R1.
-- `gearbox_assembly_real_demos_task3`: Task 3 real-robot demonstrations collected with R1.
-- `gearbox_assembly_demos_updated`: simulation data collected with R1 in the simulator.
-
-Download the full dataset snapshot:
+To download the full snapshot, omit `--include`. Preview the selected
+repository and patterns without downloading files:
 
 ```bash
-roco-download-dataset --output-dir data/rocochallenge2025
+roco-download-dataset --output-dir data/roco-gearbox-taskboard --dry-run
 ```
 
-Download only selected file patterns:
-
-```bash
-roco-download-dataset \
-  --output-dir data/rocochallenge2025 \
-  --include "*.h5,*.hdf5"
-```
-
-Preview the download plan without fetching files:
-
-```bash
-roco-download-dataset --output-dir data/rocochallenge2025 --dry-run
-```
+Use `--repo-id` to select a different Hugging Face dataset. For datasets
+with nested partial-success directories, use `--exclude` when only the main
+subset is wanted; see the [release inventory](docs/release_inventory.md).
 
 ## Dataset Loading
 
@@ -157,13 +132,13 @@ The loader supports the devkit-normalized schema and selected raw HDF5 layouts. 
 Inspect a dataset directory or one episode file:
 
 ```bash
-python -m data_loader.hdf5_dataset data/rocochallenge2025 --recursive --no-images
+python -m data_loader.hdf5_dataset data/roco-gearbox-taskboard/R1/gearbox_task1/sim/hdf5 --recursive --no-images
 ```
 
 Run the minimal loading example:
 
 ```bash
-roco-load-dataset data/rocochallenge2025 --recursive --no-images
+roco-load-dataset data/roco-gearbox-taskboard/R1/gearbox_task1/sim/hdf5 --recursive --no-images
 ```
 
 Load one episode in Python:
@@ -171,7 +146,7 @@ Load one episode in Python:
 ```python
 from data_loader import RoCoDataset
 
-dataset = RoCoDataset("data/rocochallenge2025", recursive=True, include_images=False)
+dataset = RoCoDataset("data/roco-gearbox-taskboard/R1/gearbox_task1/sim/hdf5", recursive=True, include_images=False)
 episode = dataset[0]
 
 print(episode["metadata"].source_format)
@@ -197,9 +172,9 @@ Recommended local data organization after download:
 
 ```text
 data/
-`-- rocochallenge2025/
-    |-- ...
-    `-- episode files
+`-- roco-gearbox-taskboard/
+    `-- R1/gearbox_task1/sim/hdf5/
+        `-- episode files
 ```
 
 Do not commit downloaded dataset files to this repository.

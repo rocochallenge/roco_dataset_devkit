@@ -32,31 +32,19 @@ python -m pip install -e ".[visualization,generation]"
 
 ## Dataset Download
 
-The legacy gearbox dataset is hosted on Hugging Face:
+The paper dataset is available at:
 
 ```text
-https://huggingface.co/datasets/rocochallenge2025/rocochallenge2025
+https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/
 ```
 
-```bash
-roco-download-dataset --output-dir data/rocochallenge2025
-```
-
-For partial downloads:
-
-```bash
-roco-download-dataset --output-dir data/rocochallenge2025 --include "*.h5,*.hdf5"
-```
-
-## Legacy Dataset Parts
-
-- `real_assembly_r1lite`: real-robot data collected with R1 Lite.
-- `gearbox_assembly_real_demos`: Task 1 real-robot demonstrations collected with R1.
-- `gearbox_assembly_real_demos_task3`: Task 3 real-robot demonstrations collected with R1.
-- `gearbox_assembly_demos_updated`: simulation data collected with R1 in the simulator.
-
-The [paper release inventory](release_inventory.md) lists the newer subsets,
+The [paper release inventory](release_inventory.md) lists the 17 subsets,
 including PiPER and LeRobot data. The HDF5 loader does not read LeRobot datasets.
+
+```bash
+roco-download-dataset --output-dir data/roco-gearbox-taskboard \
+  --include 'R1/gearbox_task1/sim/hdf5/**'
+```
 
 ## Optional Simulation Generation
 
@@ -70,7 +58,7 @@ https://github.com/rocochallenge/taskBoardAssembly
 ## Dataset Loading
 
 ```bash
-roco-load-dataset data/rocochallenge2025 --recursive --no-images
+roco-load-dataset data/roco-gearbox-taskboard/R1/gearbox_task1/sim/hdf5 --recursive --no-images
 ```
 
 ## Raw HDF5 Review
@@ -99,11 +87,8 @@ roco-generate-dataset \
 
 ## Data Modalities
 
-- RGBD observations from three views.
-- Joint states and target joint-angle actions.
-- Depth values are in millimeters.
-- Timestamps are in seconds when present.
-- 20 Hz sampling rate in the legacy gearbox dataset; check each newer subset's metadata.
+- Camera observations, states and actions vary by subset.
+- Check each subset's metadata for cameras, depth units, sampling rate and schema.
 
 ## Benchmark And Challenge Code
 

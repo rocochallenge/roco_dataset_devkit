@@ -4,27 +4,17 @@ This repository provides tools for reading raw HDF5 files and exporting them int
 
 ## Official Dataset Access
 
-The legacy RoCo gearbox dataset is hosted on Hugging Face:
+The [paper dataset](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/)
+contains gearbox and taskboard demonstrations in HDF5/H5 and LeRobot formats.
+See the [release inventory](release_inventory.md) for the exact subset paths.
+The devkit loader and exporter support selected HDF5 layouts; use compatible
+LeRobot tooling for LeRobot v2.1 and v3 datasets.
 
-```text
-https://huggingface.co/datasets/rocochallenge2025/rocochallenge2025
-```
-
-Download it with the devkit command:
+For example, download one HDF5 subset:
 
 ```bash
-roco-download-dataset --output-dir data/rocochallenge2025
-```
-
-The legacy dataset card describes RGBD observations from three views, joint states, and actions sampled at 20 Hz. Keep downloaded files outside git-tracked source directories. The newer paper release also includes LeRobot v2.1 and v3 subsets; see the [release inventory](release_inventory.md). The loader and exporter here support selected HDF5 layouts and do not read LeRobot datasets.
-
-Known dataset parts:
-
-```text
-real_assembly_r1lite                  real-robot data collected with R1 Lite
-gearbox_assembly_real_demos           Task 1 real-robot demonstrations collected with R1
-gearbox_assembly_real_demos_task3     Task 3 real-robot demonstrations collected with R1
-gearbox_assembly_demos_updated        simulation data collected with R1 in the simulator
+roco-download-dataset --output-dir data/roco-gearbox-taskboard \
+  --include 'R1/gearbox_task1/sim/hdf5/**'
 ```
 
 ## Devkit-Normalized Episode Schema

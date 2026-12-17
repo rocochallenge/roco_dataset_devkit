@@ -1,53 +1,46 @@
 # Paper release inventory
 
-The table below records the demonstration counts and relative subset paths from
-the paper. Gearbox T1 is full assembly starting with an empty carrier; physical
-T3 is fault recovery by replacing an incorrect gear. A dash means no subset is
-listed. Paths are case-sensitive, and the final path component identifies the
-published format. These are paper inventory paths, rather than literal paths
-under one Hugging Face repository. The matching hosted locations are below.
+The paper's 17 subsets are published in the [RoCo gearbox and taskboard
+dataset](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/).
+The table shows each paper count and its exact, case-sensitive directory.
+Gearbox T1 is assembly; physical T3 is fault recovery by replacing an incorrect
+gear. A dash means the paper lists no subset.
 
 | Robot | Gearbox simulation: assembly | Physical gearbox: T1 | Physical gearbox: T3 | Board simulation: assembly | Physical board: assembly |
 | --- | --- | --- | --- | --- | --- |
-| Galaxea R1 | 191 — `R1/gearbox_task1/sim/hdf5` | 216 — `R1/gearbox_task1/real/h5` | 220 — `R1/gearbox_task3/real/h5` | — | — |
-| Galaxea R1 Lite | 110 — `R1_Lite/gearbox_task1/sim/hdf5` | 199 — `R1_Lite/gearbox_task1/real/h5` | 199 — `R1_Lite/gearbox_task3/real/h5` | 58 — `R1_Lite/taskboard/sim/lerobot_v3/full_success` | 51 — `R1_Lite/taskboard/real/lerobot_v3` |
-| Galaxea R1 Pro | 103 — `R1_Pro/gearbox_task1/sim/hdf5` | 120 — `R1_Pro/gearbox_task1/real/lerobot_v3` | 120 — `R1_Pro/gearbox_task3/real/lerobot_v3` | 50 — `R1_Pro/taskboard/sim/lerobot_v3/full_success` | — |
-| PiPER | 100 — `Piper/gearbox_task1/sim/lerobot_v3` | 104 — `Piper/gearbox_task1/real/lerobot_v2.1` | 105 — `Piper/gearbox_task3/real/lerobot_v2.1` | 100 — `Piper/taskboard/sim/lerobot_v3` | 102 — `Piper/taskboard/real/lerobot_v2.1` |
+| Galaxea R1 | [191 — `R1/gearbox_task1/sim/hdf5`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1/gearbox_task1/sim/hdf5) | [216 — `R1/gearbox_task1/real/h5`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1/gearbox_task1/real/h5) | [220 — `R1/gearbox_task3/real/h5`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1/gearbox_task3/real/h5) | — | — |
+| Galaxea R1 Lite | [110 — `R1_Lite/gearbox_task1/sim/hdf5`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/gearbox_task1/sim/hdf5) | [199 — `R1_Lite/gearbox_task1/real/h5`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/gearbox_task1/real/h5) | [199 — `R1_Lite/gearbox_task3/real/h5`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/gearbox_task3/real/h5) | [58 — `R1_Lite/taskboard/sim/lerobot_v3/full_success`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/taskboard/sim/lerobot_v3/full_success) | [51 — `R1_Lite/taskboard/real/lerobot_v3`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Lite/taskboard/real/lerobot_v3) |
+| Galaxea R1 Pro | [103 — `R1_Pro/gearbox_task1/sim/hdf5`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/gearbox_task1/sim/hdf5) | [120 — `R1_Pro/gearbox_task1/real/lerobot_v3`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/gearbox_task1/real/lerobot_v3) | [120 — `R1_Pro/gearbox_task3/real/lerobot_v3`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/gearbox_task3/real/lerobot_v3) | [50 — `R1_Pro/taskboard/sim/lerobot_v3/full_success`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/R1_Pro/taskboard/sim/lerobot_v3/full_success) | — |
+| PiPER | [100 — `Piper/gearbox_task1/sim/lerobot_v3`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/gearbox_task1/sim/lerobot_v3) | [104 — `Piper/gearbox_task1/real/lerobot_v2.1`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/gearbox_task1/real/lerobot_v2.1) | [105 — `Piper/gearbox_task3/real/lerobot_v2.1`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/gearbox_task3/real/lerobot_v2.1) | [100 — `Piper/taskboard/sim/lerobot_v3`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/taskboard/sim/lerobot_v3) | [102 — `Piper/taskboard/real/lerobot_v2.1`](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/tree/main/Piper/taskboard/real/lerobot_v2.1) |
 
-## Hugging Face locations
+The directory names identify HDF5/H5, LeRobot v2.1 or LeRobot v3 formats.
+LeRobot directories are self-contained dataset roots; the devkit's loader and
+exporter support selected HDF5 layouts, while LeRobot datasets require
+compatible LeRobot tooling. The published archive also contains additional
+subsets beyond the paper table; see its [dataset card](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard)
+and [source inventory](https://huggingface.co/datasets/rocochallenge1/roco-gearbox-taskboard/blob/main/SOURCES.csv).
 
-The datasets are distributed across repositories in the
-[`sgeaichallenge`](https://huggingface.co/sgeaichallenge) organization:
+The PiPER gearbox simulation directory has 100 successful episodes and a
+separate `score4/` dataset with 14 partial episodes. PiPER board simulation
+has 100 full successes and a separate `partial_success/` dataset with 25
+partial episodes. They have independent episode indices and are not included
+in the paper's counts. The 51 R1 Lite physical-board episodes were selected
+by scene; full assembly success has not been audited.
 
-| Robot | Gearbox simulation: assembly | Physical gearbox: T1 | Physical gearbox: T3 | Board simulation: assembly | Physical board: assembly |
-| --- | --- | --- | --- | --- | --- |
-| R1 | [191 HDF5](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/gearbox_assembly_demos_updated) | [216 H5](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/gearbox_assembly_real_demos) | [220 H5](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/gearbox_assembly_real_demos_task3) | — | — |
-| R1 Lite | [110 HDF5](https://huggingface.co/datasets/sgeaichallenge/roco-gearbox-assembly-r1lite-r1pro/tree/main/lite) | [199 H5](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/real_assembly_r1lite/h5/task1) | [199 H5](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/real_assembly_r1lite/h5/task3) | [58 LeRobot v3](https://huggingface.co/datasets/sgeaichallenge/roco2-taskboard-assembly/tree/main/Lite/full_success) | [51 LeRobot v3](https://huggingface.co/datasets/sgeaichallenge/r1pro-gearbox-r1lite-taskboard/tree/main/datasets/r1lite/taskboard/scene_subset_h264_v1) |
-| R1 Pro | [103 HDF5](https://huggingface.co/datasets/sgeaichallenge/roco-gearbox-assembly-r1lite-r1pro/tree/main/pro) | [120 LeRobot v3](https://huggingface.co/datasets/sgeaichallenge/r1pro-gearbox-r1lite-taskboard/tree/main/datasets/r1pro/gearbox_task1/lerobot) | [120 LeRobot v3](https://huggingface.co/datasets/sgeaichallenge/r1pro-gearbox-r1lite-taskboard/tree/main/datasets/r1pro/gearbox_task3/lerobot) | [50 LeRobot v3](https://huggingface.co/datasets/sgeaichallenge/roco2-taskboard-assembly/tree/main/Pro/full_success) | — |
-| PiPER | [100 LeRobot v3](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/simulation_data/gearbox_task1) | [104 LeRobot v2.1](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/gearbox_task1) | [105 LeRobot v2.1](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/gearbox_task3) | [100 LeRobot v3](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/simulation_data/industrial_board) | [102 LeRobot v2.1](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard) |
-
-The PiPER repository is gated; access requires signing in and agreeing to the
-dataset's access conditions. Its five `meta/info.json` files confirm the
-counts and LeRobot versions above. The root's `meta/tasks.jsonl` labels its
-102-episode physical-board task as gearbox assembly on the taskboard. The
-physical subsets' metadata uses the generic `mobile_aloha` robot type label.
-
-The PiPER gearbox simulation root contains 100 successful episodes and has a
-separate `score4/` dataset of 14 partial episodes. The board simulation root
-contains 100 full successes; `partial_success/` separately contains 25 partial
-episodes. These partial episodes are not part of the paper's listed counts.
-The 51-episode R1 Lite physical-board subset was selected by scene; its dataset
-card says full assembly success has not been audited.
-
-Counts describe the paper's release, not episodes generated by a local run.
-The devkit's loader and exporter target supported HDF5 layouts; LeRobot v2.1
-and v3 subsets require compatible LeRobot tooling. The devkit downloader's
-default repository is the legacy dataset. Use `--repo-id` and `--include` to
-select other hosted repositories and subdirectories; for example:
+Download a selected subset with the devkit:
 
 ```bash
-roco-download-dataset --repo-id sgeaichallenge/roco2-taskboard-assembly \
-  --output-dir data/taskboard --include 'Lite/full_success/**'
+roco-download-dataset --output-dir data/roco-gearbox-taskboard \
+  --include 'R1_Lite/taskboard/sim/lerobot_v3/full_success/**'
+```
+
+For a dataset with a nested partial-success root, exclude that root to obtain
+only the full-success dataset:
+
+```bash
+roco-download-dataset --output-dir data/roco-gearbox-taskboard \
+  --include 'Piper/taskboard/sim/lerobot_v3/**' \
+  --exclude 'Piper/taskboard/sim/lerobot_v3/partial_success/**'
 ```
 
 See [data generation](data_generation.md) for the two simulator projects.
