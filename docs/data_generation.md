@@ -5,8 +5,8 @@
 PiPER generation is maintained in the scene repositories, separately from the
 legacy Galaxea generator bundled in this devkit:
 
-- [Gearbox assembly (`dev`)](https://github.com/rocochallenge/gearboxAssembly/tree/dev)
-- [Industrial board assembly (`dev`)](https://github.com/rocochallenge/taskBoardAssembly/tree/dev)
+- [Gearbox assembly (`main`)](https://github.com/rocochallenge/gearboxAssembly/tree/main)
+- [Industrial board assembly (`main`)](https://github.com/rocochallenge/taskBoardAssembly/tree/main)
 
 Follow each repository's setup instructions and run its commands from that
 repository. The gearbox workflow requires Isaac Sim 5.1.0, Isaac Lab 2.3.0,
@@ -46,7 +46,7 @@ accepted cases and retries failures; `--keep-partial-success` separately saves
 eligible partial demonstrations. All nine task grades and the final seating
 checks must pass for a full success. The teacher uses ground-truth part poses,
 and some placements are simulation assisted. See the board repository's
-[PiPER setup](https://github.com/rocochallenge/taskBoardAssembly/blob/dev/docs/piper_setup.md)
+[PiPER setup](https://github.com/rocochallenge/taskBoardAssembly/blob/main/docs/piper_setup.md)
 for asset preparation, validation, resume constraints, and dataset details.
 
 The PiPER gearbox policy is for full assembly; the separate recovery tasks
