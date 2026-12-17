@@ -99,13 +99,13 @@ is listed in the paper.
 | Galaxea R1 | [191](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/gearbox_assembly_demos_updated) | [216](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/gearbox_assembly_real_demos) | [220](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/gearbox_assembly_real_demos_task3) | — | — |
 | Galaxea R1 Lite | [110](https://huggingface.co/datasets/sgeaichallenge/roco-gearbox-assembly-r1lite-r1pro/tree/main/lite) | [199](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/real_assembly_r1lite/h5/task1) | [199](https://huggingface.co/datasets/sgeaichallenge/rocochallenge2025/tree/main/real_assembly_r1lite/h5/task3) | [58](https://huggingface.co/datasets/sgeaichallenge/roco2-taskboard-assembly/tree/main/Lite/full_success) | [51](https://huggingface.co/datasets/sgeaichallenge/r1pro-gearbox-r1lite-taskboard/tree/main/datasets/r1lite/taskboard/scene_subset_h264_v1) |
 | Galaxea R1 Pro | [103](https://huggingface.co/datasets/sgeaichallenge/roco-gearbox-assembly-r1lite-r1pro/tree/main/pro) | [120](https://huggingface.co/datasets/sgeaichallenge/r1pro-gearbox-r1lite-taskboard/tree/main/datasets/r1pro/gearbox_task1/lerobot) | [120](https://huggingface.co/datasets/sgeaichallenge/r1pro-gearbox-r1lite-taskboard/tree/main/datasets/r1pro/gearbox_task3/lerobot) | [50](https://huggingface.co/datasets/sgeaichallenge/roco2-taskboard-assembly/tree/main/Pro/full_success) | — |
-| PiPER | [100](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/simulation_data/gearbox_task1) | [104](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/gearbox_task1) | [105](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/gearbox_task3) | [100](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/simulation_data/industrial_board) | [102*](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard) |
+| PiPER | [100](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/simulation_data/gearbox_task1) | [104](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/gearbox_task1) | [105](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/gearbox_task3) | [100](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard/tree/main/simulation_data/industrial_board) | [102](https://huggingface.co/datasets/sgeaichallenge/piper_gearbox_taskboard) |
 
-\* The PiPER physical-board link points to the repository root; its exact
-subset mapping has not been independently confirmed. PiPER counts are from
-the paper: the directories can be listed, but their metadata could not be
-read during verification. See the [release inventory](docs/release_inventory.md)
-for paper paths, formats, and verification notes.
+The PiPER physical-board dataset is rooted at the linked repository's root.
+Its task label describes gearbox assembly on the taskboard. The PiPER
+repository is gated: sign in to Hugging Face and obtain access to read or
+download its files. See the [release inventory](docs/release_inventory.md)
+for formats, metadata, and separately stored partial-success subsets.
 
 The data are hosted on Hugging Face and are not bundled with this repository.
 The downloader's default is the legacy RoCo gearbox dataset:
