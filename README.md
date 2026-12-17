@@ -1,15 +1,16 @@
 # RoCo Dataset Devkit
 
-Dataset loading, inspection, conversion, generation, and preview tools for RoCo robotic collaborative gearbox assembly episodes.
+Dataset loading, inspection, conversion, generation, and preview tools for RoCo robotic assembly demonstrations.
 
-RoCo is a cross-embodiment gearbox-assembly dataset: the public release includes demonstrations (in both simulation and real-world) collected across the Galaxea R1 and R1 Lite embodiments, with matching RGBD observations, joint states, and actions for learning policies that should transfer across robot morphologies.
+RoCo covers simulated and physical gearbox and industrial board assembly across Galaxea R1, R1 Lite, R1 Pro, and PiPER robots. The release includes HDF5 and LeRobot subsets; see the [release inventory](docs/release_inventory.md) for the task, robot, counts, and formats.
 
 This repository is scoped as a dataset/devkit package. It is intended for users who want to read RoCo HDF5 episodes, convert raw exports into a stable public schema, inspect dataset metadata, create quick visual previews without launching Isaac Sim, or collect additional simulator episodes with the included rule-based automation scripts.
 
-For the original benchmark environments, challenge baselines, Isaac Lab task definitions, and competition execution instructions, use the original benchmark repository:
+For the benchmark environments, generation code, and simulator setup, see the scene repositories:
 
 ```text
 https://github.com/rocochallenge/gearboxAssembly
+https://github.com/rocochallenge/taskBoardAssembly
 ```
 
 The original RoCo Challenge page is available at [RoCo Challenge@AAAI 2026](https://rocochallenge.github.io/RoCo2026/doc.html).
@@ -20,7 +21,7 @@ The original RoCo Challenge page is available at [RoCo Challenge@AAAI 2026](http
 - A normalized episode interface for raw HDF5 files and devkit-standard HDF5 episodes.
 - CLI examples for loading, exporting, inspecting, and previewing episode files.
 - Documentation for the standard dataset schema and simulation data generation entry point.
-- Cross-embodiment simulation support for both R1 and R1 Lite through robot bundles, robot-specific rule policies, and reusable task environments.
+- The included gearbox generator supports R1 and R1 Lite. PiPER generation is maintained in the scene repositories; see [generation instructions](docs/data_generation.md).
 - Automatic rule-based data collection scripts that can keep generating high-quality additional episodes beyond the public dataset release.
 - Python package metadata so the devkit can be installed in editable mode and used through `roco-*` commands.
 
@@ -89,17 +90,15 @@ roco-generate-dataset
 
 ## Dataset Download
 
-The official RoCo dataset is hosted only on Hugging Face:
+The legacy RoCo gearbox dataset is hosted on Hugging Face:
 
 ```text
 https://huggingface.co/datasets/rocochallenge2025/rocochallenge2025
 ```
 
-The Hugging Face dataset card describes the release as gearbox assembly demonstrations with RGBD observations from three views, joint states, and actions at 20 Hz. The full release is large, about 2.32 TB, so download it to external storage when needed.
+The legacy dataset is large, so download it to external storage when needed. The paper's subsets span several Hugging Face repositories; see the [release inventory](docs/release_inventory.md) for their locations and formats.
 
-The hosted files are the public release, not the limit of the dataset. RoCo is designed to be extensible: after installing the generation dependencies, users can collect additional high-quality simulation episodes automatically with the same rule-based agents used by the benchmark environments. The current devkit includes R1 Lite automation support in addition to the original R1 pipeline, so new data can be generated across embodiments and appended to local training sets without a fixed episode cap.
-
-Dataset parts:
+Legacy dataset parts:
 
 - `real_assembly_r1lite`: real-robot data collected with R1 Lite.
 - `gearbox_assembly_real_demos`: Task 1 real-robot demonstrations collected with R1.
@@ -128,7 +127,7 @@ roco-download-dataset --output-dir data/rocochallenge2025 --dry-run
 
 ## Dataset Loading
 
-The loader supports the public normalized schema and selected raw HDF5 layouts:
+The loader supports the devkit-normalized schema and selected raw HDF5 layouts. It does not load LeRobot v2.1 or v3 datasets; use the corresponding LeRobot tooling for those subsets.
 
 - **Normalized episodes**: root `/action`, `/observations/qpos`, `/observations/qvel`, and `/observations/images/<camera>`.
 - **Raw HDF5 layouts**: split action fields such as `/actions/left_arm_action` and observation fields such as `/observations/head_rgb`, `/observations/left_arm_joint_pos`, and `/current_time`.
@@ -209,7 +208,7 @@ The exported standard schema uses `/action`, `/observations/qpos`, `/observation
 
 ## Automatic Data Generation
 
-The devkit includes an Isaac Lab generation entry point for collecting new raw HDF5 episodes:
+The bundled Isaac Lab generation entry point collects raw gearbox HDF5 episodes for the existing Galaxea workflows:
 
 ```bash
 roco-generate-dataset \
@@ -220,7 +219,7 @@ roco-generate-dataset \
   --headless
 ```
 
-Generation uses the active robot bundle in `Galaxea_Lab_External.robots.robot_bundles`. The current bundle is R1 Lite, and the added `R1LiteRulePolicy` / `R1LiteRecoveryRulePolicy` paths allow rule-based scripted agents to collect and save R1 Lite episodes automatically. Switch the active bundle to R1 when collecting the same task family on the original R1 embodiment.
+Generation uses the active robot bundle in `Galaxea_Lab_External.robots.robot_bundles`. The bundled default is R1 Lite. The PiPER simulation generators are maintained in the scene repositories, not this bundled entry point. For the verified PiPER gearbox command, setup requirements, and the industrial board repository, see [data generation](docs/data_generation.md).
 
 Large local collections can be produced by increasing `--num-episodes` and running multiple jobs as compute and storage allow. Convert generated raw files into the public schema with `roco-export-episode` before mixing them with downloaded release data.
 
@@ -259,13 +258,15 @@ roco-preview-episode data/sim/standard/episode_000000.hdf5 --output-dir previews
 ## Documentation
 
 - [docs/data_format.md](docs/data_format.md): standard HDF5 schema and field conventions.
-- [docs/data_generation.md](docs/data_generation.md): optional simulation data generation entry point.
+- [docs/data_generation.md](docs/data_generation.md): simulation generation entry points and PiPER scene repositories.
+- [docs/release_inventory.md](docs/release_inventory.md): paper release counts, formats, and subset paths.
 - [docs/webpage_assets.md](docs/webpage_assets.md): concise copy material for a dataset/devkit project webpage.
 
 ## Benchmark And Challenge Code
 
-This devkit does not document the full benchmark workflow. Use the original repository for benchmark environments, challenge baselines, Isaac Lab setup, and competition execution instructions:
+Use the scene repositories for benchmark environments, Isaac Lab setup, and scene-specific execution instructions:
 
 ```text
 https://github.com/rocochallenge/gearboxAssembly
+https://github.com/rocochallenge/taskBoardAssembly
 ```

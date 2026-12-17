@@ -10,7 +10,7 @@ https://github.com/rocochallenge/roco_dataset_devkit
 
 ## One-Line Description
 
-RoCo Dataset Devkit provides HDF5 loading, standardization, inspection, and preview tools for real and simulated bimanual collaborative gearbox assembly episodes.
+RoCo Dataset Devkit provides HDF5 loading, standardization, inspection, and preview tools for robotic assembly demonstrations, with links to simulation generation for gearbox and industrial board scenes.
 
 ## Install Dataset Devkit
 
@@ -32,7 +32,7 @@ python -m pip install -e ".[visualization,generation]"
 
 ## Dataset Download
 
-The official dataset is hosted only on Hugging Face:
+The legacy gearbox dataset is hosted on Hugging Face:
 
 ```text
 https://huggingface.co/datasets/rocochallenge2025/rocochallenge2025
@@ -48,19 +48,23 @@ For partial downloads:
 roco-download-dataset --output-dir data/rocochallenge2025 --include "*.h5,*.hdf5"
 ```
 
-## Dataset Parts
+## Legacy Dataset Parts
 
 - `real_assembly_r1lite`: real-robot data collected with R1 Lite.
 - `gearbox_assembly_real_demos`: Task 1 real-robot demonstrations collected with R1.
 - `gearbox_assembly_real_demos_task3`: Task 3 real-robot demonstrations collected with R1.
 - `gearbox_assembly_demos_updated`: simulation data collected with R1 in the simulator.
 
+The [paper release inventory](release_inventory.md) lists the newer subsets,
+including PiPER and LeRobot data. The HDF5 loader does not read LeRobot datasets.
+
 ## Optional Simulation Generation
 
-The devkit includes a lightweight `roco-generate-dataset` entry point for users who already have the simulator stack available. Full benchmark setup, Isaac Lab task definitions, and baseline-agent instructions are maintained in the original repository:
+The devkit includes a lightweight `roco-generate-dataset` entry point for the bundled Galaxea gearbox environment. PiPER generation is maintained in the scene repositories; see [data generation](data_generation.md):
 
 ```text
 https://github.com/rocochallenge/gearboxAssembly
+https://github.com/rocochallenge/taskBoardAssembly
 ```
 
 ## Dataset Loading
@@ -99,10 +103,11 @@ roco-generate-dataset \
 - Joint states and target joint-angle actions.
 - Depth values are in millimeters.
 - Timestamps are in seconds when present.
-- 20 Hz sampling rate in the official release.
+- 20 Hz sampling rate in the legacy gearbox dataset; check each newer subset's metadata.
 
 ## Benchmark And Challenge Code
 
 ```text
 https://github.com/rocochallenge/gearboxAssembly
+https://github.com/rocochallenge/taskBoardAssembly
 ```

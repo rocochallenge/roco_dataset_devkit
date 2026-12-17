@@ -1,5 +1,60 @@
 # Automatic Simulation Data Generation
 
+## PiPER scene repositories
+
+PiPER generation is maintained in the scene repositories, separately from the
+legacy Galaxea generator bundled in this devkit:
+
+- [Gearbox assembly (`dev`)](https://github.com/rocochallenge/gearboxAssembly/tree/dev)
+- [Industrial board assembly (`dev`)](https://github.com/rocochallenge/taskBoardAssembly/tree/dev)
+
+Follow each repository's setup instructions and run its commands from that
+repository. The gearbox workflow requires Isaac Sim 5.1.0, Isaac Lab 2.3.0,
+Python 3.11, uv, Git LFS, and the repository's assets. For example, after
+setting up the gearbox repository on Linux and activating its environment:
+
+```bash
+source scripts/env.sh
+python scripts/collect_assembly_data.py \
+  --robot piper --successes 10 --seed-start 42 --max-attempts 50 \
+  --output "$PWD/data/piper_batch" --runtime-label workstation-isaacsim5.1
+```
+
+The collector accepts verified successful full assemblies; cameras are enabled
+automatically. Consult the gearbox README for asset setup, resume behavior,
+optional `--fast_physics`, recording details, and the smoke check. Its raw
+recordings are 20 Hz HDF5, whereas the paper's PiPER gearbox simulation subset
+is listed as LeRobot v3. This devkit does not provide an HDF5-to-LeRobot
+conversion.
+
+For the industrial board, follow the board repository's Linux setup (Isaac Sim
+5.1.0, Python 3.11, `uv`, and Git LFS). From that repository's root, install
+the collector dependency and run a pilot before continuing the batch:
+
+```bash
+git lfs pull
+uv sync
+uv pip install --python .venv/bin/python 'lerobot==0.4.4'
+.venv/bin/python scripts/generate_piper_training_cases.py --stop 1
+# Inspect the pilot and its validation report before collecting the full batch.
+.venv/bin/python scripts/generate_piper_training_cases.py
+```
+
+The default target is 100 accepted episodes, recorded at 30 Hz in LeRobot v3
+under `artifacts/piper_training_ijrr_v1/piper/lerobot/`. The driver resumes
+accepted cases and retries failures; `--keep-partial-success` separately saves
+eligible partial demonstrations. All nine task grades and the final seating
+checks must pass for a full success. The teacher uses ground-truth part poses,
+and some placements are simulation assisted. See the board repository's
+[PiPER setup](https://github.com/rocochallenge/taskBoardAssembly/blob/dev/docs/piper_setup.md)
+for asset preparation, validation, resume constraints, and dataset details.
+
+The PiPER gearbox policy is for full assembly; the separate recovery tasks
+require their own PiPER policies. Do not assume that the legacy command below
+selects PiPER or runs the industrial board task.
+
+## Bundled Galaxea gearbox generator
+
 The Isaac Lab environments can generate new simulation rollouts for dataset extension, benchmark debugging, and policy development. The public entry point is:
 
 ```bash

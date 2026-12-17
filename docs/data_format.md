@@ -4,7 +4,7 @@ This repository provides tools for reading raw HDF5 files and exporting them int
 
 ## Official Dataset Access
 
-The official RoCo dataset is hosted only on Hugging Face:
+The legacy RoCo gearbox dataset is hosted on Hugging Face:
 
 ```text
 https://huggingface.co/datasets/rocochallenge2025/rocochallenge2025
@@ -16,7 +16,7 @@ Download it with the devkit command:
 roco-download-dataset --output-dir data/rocochallenge2025
 ```
 
-The release contains RGBD observations from three views, joint states, and actions sampled at 20 Hz. The full dataset is large, so keep downloaded files outside git-tracked source directories.
+The legacy dataset card describes RGBD observations from three views, joint states, and actions sampled at 20 Hz. Keep downloaded files outside git-tracked source directories. The newer paper release also includes LeRobot v2.1 and v3 subsets; see the [release inventory](release_inventory.md). The loader and exporter here support selected HDF5 layouts and do not read LeRobot datasets.
 
 Known dataset parts:
 
@@ -111,4 +111,4 @@ roco-export-episode path/to/raw_episode.hdf5 data/sim/episode_000000.hdf5 --sim
 
 ## Real and Simulation Data
 
-The dataset contains both real-robot and simulation parts. Use the directory names listed above as the source-domain reference for the official release. When exporting files into the devkit-normalized schema, optional fields that are not present in a source file should be omitted rather than filled with placeholders.
+The dataset contains both real-robot and simulation parts. Use the [release inventory](release_inventory.md) for the paper's source-domain and format information. When exporting files into the devkit-normalized schema, optional fields that are not present in a source file should be omitted rather than filled with placeholders.
